@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-note-paper: var(--note-paper);
+  --color-note-ink: var(--note-ink);
+  --color-note-mint: var(--note-mint);
+  --color-note-lavender: var(--note-lavender);
+  --color-note-peach: var(--note-peach);
+  --color-note-sun: var(--note-sun);
+  --color-note-sky: var(--note-sky);
+  --color-note-rose: var(--note-rose);
+  --shadow-folia-card: var(--shadow-folia-card);
+  --shadow-folia-card-hover: var(--shadow-folia-card-hover);
+  --shadow-folia-search: var(--shadow-folia-search);
+  --shadow-folia-dialog: var(--shadow-folia-dialog);
+  --shadow-folia-fab: var(--shadow-folia-fab);
+}
+
+:root {
+  --radius: 1rem;
+  --background: oklch(0.975 0 0);
+  --foreground: oklch(0.17 0 0);
+  --muted-foreground: oklch(0.5 0 0);
+  --border: oklch(0.9 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --note-paper: oklch(0.99 0 0);
+  --note-ink: oklch(0.18 0 0);
+  --note-mint: oklch(0.96 0.018 164);
+  --note-lavender: oklch(0.96 0.016 295);
+  --note-peach: oklch(0.96 0.018 52);
+  --note-sun: oklch(0.97 0.02 95);
+  --note-sky: oklch(0.96 0.015 230);
+  --note-rose: oklch(0.96 0.016 350);
+  --shadow-folia-card: 0 2px 10px color-mix(in oklab, var(--note-ink) 4%, transparent);
+  --shadow-folia-card-hover: 0 16px 35px color-mix(in oklab, var(--note-ink) 9%, transparent);
+  --shadow-folia-search: 0 4px 18px color-mix(in oklab, var(--note-ink) 5%, transparent);
+  --shadow-folia-dialog: 0 30px 90px color-mix(in oklab, var(--note-ink) 22%, transparent);
+  --shadow-folia-fab: 0 20px 40px color-mix(in oklab, oklch(0.17 0 0) 28%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(0.129 0.042 264.695);
+    --foreground: oklch(0.984 0.003 247.858);
+    --muted-foreground: oklch(0.704 0.04 256.788);
+    --border: oklch(1 0 0 / 10%);
+    --destructive: oklch(0.704 0.191 22.216);
+    --note-paper: oklch(0.208 0.042 265.755);
+    --note-ink: oklch(0.929 0.013 255.508);
+    --note-mint: oklch(0.28 0.018 164);
+    --note-lavender: oklch(0.28 0.016 295);
+    --note-peach: oklch(0.28 0.018 52);
+    --note-sun: oklch(0.29 0.02 95);
+    --note-sky: oklch(0.28 0.015 230);
+    --note-rose: oklch(0.28 0.016 350);
+  }
+}
+
+@layer base {
+  * { border-color: var(--color-border); box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Native dialog reset + styling */
+dialog {
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: 36rem;
+  max-height: 100vh;
+  /* Centre verticalement et horizontalement */
+  margin: auto;
+  top: 50%;
+  translate: 0 -50%;
+}
+dialog::backdrop {
+  background: oklch(0 0 0 / 80%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
